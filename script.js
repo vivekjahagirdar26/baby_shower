@@ -5,8 +5,9 @@ const MSG='ಸೀಮಂತ ಸಂಭ್ರಮ | Baby Shower of Ankeeta Vineet Ja
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
 function petals(n=34){if(reduce)return;const c=['#f59e0b','#fff7e0','#ec6f9b','#ffd24a'];
-  for(let i=0;i<n;i++){const p=document.createElement('i');p.className='petal';
-  p.style.cssText=`left:${Math.random()*100}vw;background:${c[i%4]};--d:${4+Math.random()*4}s;--x:${Math.random()*120-60}px;animation-delay:${Math.random()*1.2}s;width:${8+Math.random()*8}px;height:${10+Math.random()*8}px`;
+  for(let i=0;i<n;i++){const p=document.createElement('i'),sp=i%4===3;p.className=sp?'petal sparkle':'petal';
+  const sz=sp?4+Math.random()*4:8+Math.random()*8;
+  p.style.cssText=`left:${Math.random()*100}vw;background:${c[i%4]};--d:${3.6+Math.random()*4}s;--x:${Math.random()*140-70}px;animation-delay:${Math.random()*1.1}s;width:${sz}px;height:${sp?sz:10+Math.random()*8}px`;
   document.body.append(p);setTimeout(()=>p.remove(),10000)}}
 if(!$('#gate'))petals(26);
 
@@ -65,9 +66,11 @@ if(gate){
     userPaused=false;
     startBgm();
     document.body.classList.remove('locked');
+    document.body.classList.add('opened');
     gate.classList.add('hide');
-    petals(26);
-    setTimeout(()=>{gate.hidden=true},reduce?0:450);
+    petals(36);
+    setTimeout(()=>petals(22),500);
+    setTimeout(()=>{gate.hidden=true},reduce?0:650);
   };
   if(openBtn)openBtn.onclick=openInvite;
   gate.onclick=openInvite;
