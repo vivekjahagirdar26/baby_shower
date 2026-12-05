@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const EVENT=new Date('2026-12-30T09:30:00+05:30');
-const ADDR='Seethapathi Agrahara 2nd Raghavendra Mutt, 2nd Cross Rd, Chamrajpet, Bengaluru, Karnataka 560002';
-const MSG='ಸೀಮಂತ ಸಂಭ್ರಮ | Baby Shower of Ankeeta Vineet Jahagirdar\nWednesday, 30 December 2026, 9:30 AM onwards\n'+ADDR+'\n';
+const EVENT=new Date('2026-12-30T10:30:00+05:30');
+const ADDR='Sri SatyaNarayana Temple, Opp to 2nd Raghavendra Mutt, 2nd Cross Rd, Seethapathi Agrahara, Chamrajpet, Bengaluru, Karnataka 560002';
+const MSG='ಸೀಮಂತ ಸಂಭ್ರಮ | Baby Shower of Ankeeta Vineet Jahagirdar\nWednesday, 30 December 2026, 10:30 AM onwards\n'+ADDR+'\n';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
 function petals(n=34){if(reduce)return;const c=['#f59e0b','#fff7e0','#ec6f9b','#ffd24a'];
@@ -19,8 +19,8 @@ tick();setInterval(tick,1000);
 
 $('#ics').onclick=()=>{const e=s=>s.replace(/[,;]/g,'\\$&');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Seemantha Invite//EN','BEGIN:VEVENT','UID:seemantha-20261230@invite','DTSTAMP:20261001T000000Z',
-  'DTSTART:20261230T040000Z','DTEND:20261230T070000Z','SUMMARY:'+e('Seemantha (Baby Shower) of Ankeeta Vineet Jahagirdar'),
-  'LOCATION:'+e(ADDR),'DESCRIPTION:'+e('9:30 AM onwards'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  'DTSTART:20261230T050000Z','DTEND:20261230T080000Z','SUMMARY:'+e('Seemantha (Baby Shower) of Ankeeta Vineet Jahagirdar'),
+  'LOCATION:'+e(ADDR),'DESCRIPTION:'+e('10:30 AM onwards'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='seemantha-invitation.ics';a.click();toast('Calendar file downloaded')};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(ADDR)}catch{const t=document.createElement('textarea');t.value=ADDR;document.body.append(t);t.select();document.execCommand('copy');t.remove()}toast('Address copied')};
 $('#share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:document.title,text:MSG,url:location.href})}catch{}}
