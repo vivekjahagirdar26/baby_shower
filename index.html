@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Noto+Serif+Kannada:wght@500;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="locked">
 <svg class="defs" aria-hidden="true"><defs>
 <symbol id="feet" viewBox="0 0 48 40"><g fill="currentColor"><ellipse cx="14" cy="27" rx="6" ry="9"/><circle cx="9" cy="12" r="2.2"/><circle cx="14" cy="10" r="2.2"/><circle cx="19" cy="12" r="2.2"/><ellipse cx="34" cy="23" rx="6" ry="9"/><circle cx="29" cy="8" r="2.2"/><circle cx="34" cy="6" r="2.2"/><circle cx="39" cy="8" r="2.2"/></g></symbol>
 <symbol id="ic-cal" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="8" width="30" height="27" rx="4"/><path d="M5 16h30M13 4v7M27 4v7M12 22h3M18.5 22h3M25 22h3M12 28h3M18.5 28h3M25 28h3"/></g></symbol>
@@ -20,7 +20,18 @@
 <symbol id="ic-music-off" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5zm11 4l-6 6m0-6l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
-<audio id="bgm" src="Krishna_song.mp3" autoplay loop preload="auto"></audio>
+<audio id="bgm" src="Krishna_song.mp3" loop preload="auto"></audio>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <p class="inv" lang="kn">॥ ಶ್ರೀ ಜಗದಂಬಾ ಪ್ರಸನ್ನ ॥<br>॥ ಶ್ರೀ ಹಯಗ್ರೀವ ಪ್ರಸೀದತು ॥</p>
+    <svg class="feet" viewBox="0 0 48 40"><use href="#feet"/></svg>
+    <h2 class="gate-title" id="gate-title" lang="kn">ಸೀಮಂತ ಸಂಭ್ರಮ</h2>
+    <p class="gate-sub">Baby Shower</p>
+    <p class="gate-name">Ankeeta Vineet Jahagirdar</p>
+    <button class="btn gate-btn" id="open-invite" type="button">Open Invitation</button>
+    <p class="gate-hint">Tap to open with music</p>
+  </div>
+</div>
 <button class="bgm-btn playing" id="bgm-btn" type="button" aria-label="Pause background music" aria-pressed="true" title="Background music">
   <svg class="ic-on"><use href="#ic-music-on"/></svg>
   <svg class="ic-off"><use href="#ic-music-off"/></svg>

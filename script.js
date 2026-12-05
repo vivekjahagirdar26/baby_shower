@@ -8,7 +8,7 @@ function petals(n=34){if(reduce)return;const c=['#f59e0b','#fff7e0','#ec6f9b','#
   for(let i=0;i<n;i++){const p=document.createElement('i');p.className='petal';
   p.style.cssText=`left:${Math.random()*100}vw;background:${c[i%4]};--d:${4+Math.random()*4}s;--x:${Math.random()*120-60}px;animation-delay:${Math.random()*1.2}s;width:${8+Math.random()*8}px;height:${10+Math.random()*8}px`;
   document.body.append(p);setTimeout(()=>p.remove(),10000)}}
-petals(26);
+if(!$('#gate'))petals(26);
 
 function tick(){const d=EVENT-Date.now();
   if(d<=0){$('#count').hidden=true;$('#done').hidden=false;return}
@@ -25,33 +25,31 @@ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(ADDR)}catch
 $('#share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:document.title,text:MSG,url:location.href})}catch{}}
   else window.open('https://wa.me/?text='+encodeURIComponent(MSG+location.href))};
 
-const bgm=$('#bgm'),bgmBtn=$('#bgm-btn');
+const bgm=$('#bgm'),bgmBtn=$('#bgm-btn'),gate=$('#gate'),openBtn=$('#open-invite');
+let userPaused=false;
+const unlockEvents=['pointerdown','touchstart','touchend','click','keydown'];
+const syncBgm=()=>{
+  if(!bgm||!bgmBtn)return;
+  const on=!userPaused&&(!bgm.paused||!bgmBtn.dataset.interacted);
+  bgmBtn.classList.toggle('playing',on);
+  bgmBtn.setAttribute('aria-pressed',String(on));
+  bgmBtn.setAttribute('aria-label',on?'Pause background music':'Play background music');
+};
+const detachUnlock=()=>unlockEvents.forEach(ev=>document.removeEventListener(ev,onUnlock,true));
+async function startBgm(){
+  if(!bgm||userPaused)return;
+  bgm.muted=false;
+  try{
+    await bgm.play();
+    if(!bgm.paused&&!bgm.muted){if(bgmBtn)bgmBtn.dataset.interacted='1';detachUnlock()}
+  }catch{}
+  syncBgm();
+}
+function onUnlock(e){
+  if(e.target&&e.target.closest&&e.target.closest('#bgm-btn'))return;
+  if(!userPaused&&(bgm.paused||bgm.muted))startBgm();
+}
 if(bgm&&bgmBtn){
-  let userPaused=false;
-  const unlockEvents=['pointerdown','touchstart','touchend','click','keydown'];
-  const syncBgm=()=>{
-    const on=!userPaused&&(!bgm.paused||!bgmBtn.dataset.interacted);
-    bgmBtn.classList.toggle('playing',on);
-    bgmBtn.setAttribute('aria-pressed',String(on));
-    bgmBtn.setAttribute('aria-label',on?'Pause background music':'Play background music');
-  };
-  const detachUnlock=()=>unlockEvents.forEach(ev=>document.removeEventListener(ev,onUnlock,true));
-  async function startBgm(){
-    if(userPaused)return;
-    bgm.muted=false;
-    try{
-      await bgm.play();
-      if(!bgm.paused&&!bgm.muted){bgmBtn.dataset.interacted='1';detachUnlock()}
-    }catch{
-      bgm.muted=true;
-      try{await bgm.play()}catch{}
-    }
-    syncBgm();
-  }
-  function onUnlock(e){
-    if(e.target&&e.target.closest&&e.target.closest('#bgm-btn'))return;
-    if(!userPaused&&(bgm.paused||bgm.muted))startBgm();
-  }
   unlockEvents.forEach(ev=>document.addEventListener(ev,onUnlock,{capture:true,passive:true}));
   bgm.addEventListener('play',syncBgm);
   bgm.addEventListener('pause',syncBgm);
@@ -60,5 +58,19 @@ if(bgm&&bgmBtn){
     if(bgm.paused||bgm.muted){userPaused=false;startBgm()}
     else{userPaused=true;bgm.pause();syncBgm()}
   };
+}
+if(gate){
+  const openInvite=()=>{
+    if(gate.classList.contains('hide'))return;
+    userPaused=false;
+    startBgm();
+    document.body.classList.remove('locked');
+    gate.classList.add('hide');
+    petals(26);
+    setTimeout(()=>{gate.hidden=true},reduce?0:450);
+  };
+  if(openBtn)openBtn.onclick=openInvite;
+  gate.onclick=openInvite;
+}else{
   startBgm();
 }

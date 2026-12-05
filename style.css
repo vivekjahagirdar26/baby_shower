@@ -3,6 +3,7 @@
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 body{background:var(--night);color:var(--ivory);font:500 18px/1.45 var(--serif);-webkit-text-size-adjust:100%}
+body.locked{overflow:hidden;height:100dvh}
 .defs{position:absolute;width:0;height:0}
 [lang=kn]{font-family:var(--kn)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -66,6 +67,14 @@ address.kn{margin-top:8px;font-size:14.5px;line-height:1.7;color:var(--green);fo
 
 .petal{position:fixed;top:-24px;z-index:60;border-radius:100% 0 100% 0;pointer-events:none;animation:fall var(--d) linear forwards}
 @keyframes fall{to{transform:translate(var(--x),108dvh) rotate(540deg)}}
+.gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 35%,#6b1635,#2a0716 78%);transition:opacity .45s ease,transform .45s ease}
+.gate.hide{opacity:0;transform:scale(1.03);pointer-events:none}
+.gate-card{width:min(100%,390px);padding:34px 24px 30px;border-radius:22px;text-align:center;border:2px solid var(--gold);background:radial-gradient(90% 60% at 50% 25%,#7a1a3d,#3a091e);box-shadow:inset 0 0 0 5px #2a0716,inset 0 0 0 6.5px #d9a94488,0 24px 60px #000c}
+.gate-title{font:800 clamp(32px,9vw,44px)/1.3 var(--kn);background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px #0007);margin-top:4px}
+.gate-sub{font:400 clamp(38px,11vw,54px)/1.05 "Great Vibes",cursive;color:var(--ivory);text-shadow:0 0 22px #f5a53a99,0 2px 0 #7a1a3d}
+.gate-name{margin:14px 0 24px;font:700 22px/1.25 var(--serif);color:#ffe9b8}
+.gate-btn{padding:11px 30px;font-size:18px;box-shadow:0 0 24px #e6b45055}
+.gate-hint{margin-top:12px;font:italic 500 14px var(--serif);color:#ffe9b8b3}
 .bgm-btn{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));right:max(14px,calc(50% - 226px));z-index:75;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);background:#2a0716cc;color:var(--gold);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 16px #0007;transition:transform .15s,box-shadow .3s}
 .bgm-btn:active{transform:scale(.94)}
 .bgm-btn svg{width:15px;height:15px}
