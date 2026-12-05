@@ -24,3 +24,41 @@ $('#ics').onclick=()=>{const e=s=>s.replace(/[,;]/g,'\\$&');
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(ADDR)}catch{const t=document.createElement('textarea');t.value=ADDR;document.body.append(t);t.select();document.execCommand('copy');t.remove()}toast('Address copied')};
 $('#share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:document.title,text:MSG,url:location.href})}catch{}}
   else window.open('https://wa.me/?text='+encodeURIComponent(MSG+location.href))};
+
+const bgm=$('#bgm'),bgmBtn=$('#bgm-btn');
+if(bgm&&bgmBtn){
+  let userPaused=false;
+  const unlockEvents=['pointerdown','touchstart','touchend','click','keydown'];
+  const syncBgm=()=>{
+    const on=!userPaused&&(!bgm.paused||!bgmBtn.dataset.interacted);
+    bgmBtn.classList.toggle('playing',on);
+    bgmBtn.setAttribute('aria-pressed',String(on));
+    bgmBtn.setAttribute('aria-label',on?'Pause background music':'Play background music');
+  };
+  const detachUnlock=()=>unlockEvents.forEach(ev=>document.removeEventListener(ev,onUnlock,true));
+  async function startBgm(){
+    if(userPaused)return;
+    bgm.muted=false;
+    try{
+      await bgm.play();
+      if(!bgm.paused&&!bgm.muted){bgmBtn.dataset.interacted='1';detachUnlock()}
+    }catch{
+      bgm.muted=true;
+      try{await bgm.play()}catch{}
+    }
+    syncBgm();
+  }
+  function onUnlock(e){
+    if(e.target&&e.target.closest&&e.target.closest('#bgm-btn'))return;
+    if(!userPaused&&(bgm.paused||bgm.muted))startBgm();
+  }
+  unlockEvents.forEach(ev=>document.addEventListener(ev,onUnlock,{capture:true,passive:true}));
+  bgm.addEventListener('play',syncBgm);
+  bgm.addEventListener('pause',syncBgm);
+  bgmBtn.onclick=()=>{
+    bgmBtn.dataset.interacted='1';
+    if(bgm.paused||bgm.muted){userPaused=false;startBgm()}
+    else{userPaused=true;bgm.pause();syncBgm()}
+  };
+  startBgm();
+}
