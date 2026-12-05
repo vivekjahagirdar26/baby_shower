@@ -34,7 +34,7 @@ background:radial-gradient(90% 40% at 50% 28%,#7a1a3d,transparent),radial-gradie
 background:repeating-conic-gradient(from 0deg at 50% 80%,#ffffff26 0 5deg,transparent 5deg 10deg),radial-gradient(circle at 50% 38%,#ffdb8c,#f08a4b 58%,#b53a52);box-shadow:0 0 0 7px #e6b45033,0 0 50px #f5a53a66,0 20px 40px #0008}
 .arch img{position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%)}
 .name{margin:-18px 0 0;position:relative;padding:12px 14px;background:linear-gradient(#ffd9e5,#f8b9cf);border-radius:8px;box-shadow:inset 0 0 0 2px #fff0f5,inset 0 0 0 3.5px #d9a944,0 10px 24px #0007}
-.name h2{font:700 24px/1.2 var(--serif);color:var(--maroon)}
+.name h2{font:700 clamp(19px,5.2cqw,24px)/1.25 var(--serif);color:var(--maroon)}
 .wish{margin-top:16px;font:italic 500 18px/1.4 var(--serif);color:#ffe9b8}
 
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
@@ -68,13 +68,17 @@ address.kn{margin-top:8px;font-size:14.5px;line-height:1.7;color:var(--green);fo
 .petal{position:fixed;top:-24px;z-index:60;border-radius:100% 0 100% 0;pointer-events:none;animation:fall var(--d) linear forwards}
 .petal.sparkle{border-radius:50%;box-shadow:0 0 8px #ffd24a}
 @keyframes fall{to{transform:translate(var(--x),108dvh) rotate(540deg)}}
-.gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;min-height:100dvh;background:radial-gradient(circle at 50% 35%,#6b1635,#2a0716 78%);transition:opacity .65s ease}
+.gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:14px 16px;min-height:100dvh;overflow-y:auto;background:radial-gradient(circle at 50% 35%,#6b1635,#2a0716 78%);transition:opacity .65s ease}
 .gate.hide{opacity:0;pointer-events:none}
-.gate-card{width:min(100%,390px);padding:34px 24px 32px;border-radius:22px;text-align:center;border:2px solid var(--gold);background:radial-gradient(90% 60% at 50% 25%,#7a1a3d,#3a091e);box-shadow:inset 0 0 0 5px #2a0716,inset 0 0 0 6.5px #d9a94488,0 24px 60px #000c;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .55s ease}
-.gate.hide .gate-card{transform:scale(1.06) translateY(-16px);opacity:0}
+.gate-wrap{width:min(100%,390px);display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .55s ease}
+.gate.hide .gate-wrap{transform:scale(1.06) translateY(-16px);opacity:0}
+.gate-ganesha{width:76px;height:auto;display:block;filter:drop-shadow(0 6px 16px #000a) drop-shadow(0 0 14px #f5a53a55)}
+.gate-card{width:100%;padding:22px 18px 24px;border-radius:22px;text-align:center;border:2px solid var(--gold);background:radial-gradient(90% 60% at 50% 25%,#7a1a3d,#3a091e);box-shadow:inset 0 0 0 5px #2a0716,inset 0 0 0 6.5px #d9a94488,0 24px 60px #000c}
+.gate-bless{margin:10px 0 4px;font:italic 600 14.5px/1.45 var(--serif);color:#ffe9b8}
+.gate-bless span{display:inline-block;margin-top:2px;font-style:normal;font-weight:700;font-size:15.5px;background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gate-title{font:800 clamp(32px,9vw,44px)/1.3 var(--kn);background:var(--goldtxt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px #0007);margin-top:4px}
 .gate-sub{font:400 clamp(38px,11vw,54px)/1.05 "Great Vibes",cursive;color:var(--ivory);text-shadow:0 0 22px #f5a53a99,0 2px 0 #7a1a3d}
-.gate-name{margin:14px 0 26px;font:700 22px/1.25 var(--serif);color:#ffe9b8}
+.gate-name{margin:12px 0 22px;font:700 clamp(18px,4.8vw,22px)/1.25 var(--serif);color:#ffe9b8}
 .gate-btn{padding:11px 30px;font-size:18px;animation:gate-glow 2.2s ease-in-out infinite}
 @keyframes gate-glow{0%,100%{box-shadow:0 0 18px #e6b45055}50%{box-shadow:0 0 32px #ffd24a99,0 0 0 5px #e6b45022}}
 body.opened .card{animation:card-in .75s cubic-bezier(.22,1,.36,1) both}
