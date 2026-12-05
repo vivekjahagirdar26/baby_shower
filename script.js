@@ -38,23 +38,35 @@ const syncBgm=()=>{
   bgmBtn.setAttribute('aria-label',on?'Pause background music':'Play background music');
 };
 const detachUnlock=()=>unlockEvents.forEach(ev=>document.removeEventListener(ev,onUnlock,true));
+const attachUnlock=()=>unlockEvents.forEach(ev=>document.addEventListener(ev,onUnlock,{capture:true,passive:true}));
+const isInviteOpen=()=>!gate||gate.classList.contains('hide');
 async function startBgm(){
-  if(!bgm||userPaused)return;
+  if(!bgm||userPaused||document.hidden)return;
   bgm.muted=false;
   try{
     await bgm.play();
     if(!bgm.paused&&!bgm.muted){if(bgmBtn)bgmBtn.dataset.interacted='1';detachUnlock()}
-  }catch{}
+  }catch{attachUnlock()}
   syncBgm();
+}
+function pauseForInactive(){
+  if(bgm&&!bgm.paused)bgm.pause();
+}
+function resumeIfActive(){
+  if(!document.hidden&&!userPaused&&isInviteOpen())startBgm();
 }
 function onUnlock(e){
   if(e.target&&e.target.closest&&e.target.closest('#bgm-btn'))return;
   if(!userPaused&&(bgm.paused||bgm.muted))startBgm();
 }
 if(bgm&&bgmBtn){
-  unlockEvents.forEach(ev=>document.addEventListener(ev,onUnlock,{capture:true,passive:true}));
+  attachUnlock();
   bgm.addEventListener('play',syncBgm);
   bgm.addEventListener('pause',syncBgm);
+  document.addEventListener('visibilitychange',()=>document.hidden?pauseForInactive():resumeIfActive());
+  window.addEventListener('blur',pauseForInactive);
+  window.addEventListener('focus',resumeIfActive);
+  window.addEventListener('pagehide',pauseForInactive);
   bgmBtn.onclick=()=>{
     bgmBtn.dataset.interacted='1';
     if(bgm.paused||bgm.muted){userPaused=false;startBgm()}
